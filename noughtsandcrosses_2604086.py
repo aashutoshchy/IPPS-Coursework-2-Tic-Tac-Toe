@@ -204,7 +204,6 @@ def save_score(score):
         json.dump(data, file)
 
     print("Score saved!")
-    return
 
 def display_leaderboard(leaders):
     """
