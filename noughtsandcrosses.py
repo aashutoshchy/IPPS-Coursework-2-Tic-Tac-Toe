@@ -55,7 +55,7 @@ def get_player_move(board):
             col = choice_idx % 3
 
             if board[row][col] != " ":
-                print("That cell is already occupied. Try again.")
+                print("That cell has already been occupied. Please try again.")
                 continue
 
             return row, col
@@ -66,7 +66,6 @@ def choose_computer_move(board):
     """
     Generate random number from 0 to 8 for 'O' Computer Position.
     """
-    comp_choice = random.randint(0,8)
     while True:
         comp_choice = random.randint(0, 8)
         row = comp_choice // 3
@@ -176,7 +175,7 @@ def load_scores():
         if not os.path.exists("leaderboard.txt"):
             return leaders
 
-        with open("leaderboard.txt", "r") as file:
+        with open("leaderboard.txt", "r", encoding="utf-8") as file:
             for line in file:
                 parts = line.strip().split()
                 if len(parts) == 2:
@@ -193,7 +192,7 @@ def save_score(score):
     """
     name = input("Enter your name: ")
 
-    with open("leaderboard.txt", "a") as file:
+    with open("leaderboard.txt", "a", encoding="utf-8") as file:
         file.write(name + " " + str(score) + "\n")
 
     print("Score saved!")
