@@ -192,8 +192,16 @@ def save_score(score):
     """
     name = input("Enter your name: ")
 
-    with open("leaderboard.txt", "a", encoding="utf-8") as file:
-        file.write(name + " " + str(score) + "\n")
+    try:
+        with open("leaderboard.txt", "r", encoding="utf-8") as file:
+            data = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        data = {}
+
+    data[name] = score
+
+    with open("leaderboard.txt", "w", encoding="utf-8") as file:
+        json.dump(data, file)
 
     print("Score saved!")
     return
