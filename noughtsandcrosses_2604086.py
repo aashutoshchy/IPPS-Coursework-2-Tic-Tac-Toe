@@ -171,18 +171,13 @@ def load_scores():
     Overwrite the same names.
     """
     leaders = {}
-    try:
-        if not os.path.exists("leaderboard.txt"):
-            return leaders
 
+    try:
         with open("leaderboard.txt", "r", encoding="utf-8") as file:
-            for line in file:
-                parts = line.strip().split()
-                if len(parts) == 2:
-                    name, score = parts
-                    leaders[name] = int(score)
-    except FileNotFoundError:
-        pass
+            leaders = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        leaders = {}
+
     return leaders
 
 def save_score(score):

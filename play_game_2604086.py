@@ -3,7 +3,7 @@ Import code from naughtandcrosses.py.
 Runs the main game.
 """
 
-from noughtsandcrosses_2604086 import welcome, menu, play_game, save_score, load_scores, display_leaderboard
+from noughtsandcrosses_2604086 import *
 
 def main():
     """
